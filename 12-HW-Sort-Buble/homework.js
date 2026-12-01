@@ -5,12 +5,12 @@ printArray(arr); // 0, 1, 1, 2, 2, 2, 4, 5, 9, 9
 
 
 function bubbleSort(arr) {
-    let i,j;
-    let len = arr.length-1;
-    for (i=0; i<len; i++ ){
-        for(j=0;j<len-i;j++){
-            if (arr[j] > arr[j+1]){
-                [arr[j],arr[j+1]]=[arr[j+1],arr[j]];
+    let i, j;
+    let len = arr.length - 1;
+    for (i = 0; i < len; i++) {
+        for (j = 0; j < len - i; j++) {
+            if (arr[j] > arr[j + 1]) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
             }
         }
     }
