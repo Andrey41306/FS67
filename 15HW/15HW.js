@@ -9,6 +9,21 @@ function getRandonNumber(min, max) {
 function getSportlotoNumbers(count, min, max) {
     // создает массив чисел от мин до макс без повторов
     // сортирует по убыванию, возвращает массив 
+
+
+    // -------- проверка на существование розыгрша, спортлото так спортлото! ------
+    const rozygrysh = [[2, 10],[ 4, 20],[5, 37],[ 5, 36],[ 6, 45],[ 7, 49] ];
+    let flagCheck = 0;
+    for (const k in rozygrysh) {
+        console.log(rozygrysh[k][0],rozygrysh[k][1])
+        if ((count === rozygrysh[k][0]) && (max === (rozygrysh[k][1]))) {
+            flagCheck = 1;
+            break;
+        }
+    }
+    if (!flagCheck)  throw ('Неверные параметры функции, такого розыгрыша не существует');
+
+    //------------------- генерация шаров -------------------------------
     const numbers = []
     let i = 0, number;
     while (i < count) {
@@ -19,26 +34,27 @@ function getSportlotoNumbers(count, min, max) {
         numbers.push(number);
         i++
     }
-    numbers.sort(function (a, b) {  //сортировка через итерации, sort решает сам сколько нужно
-        return b - a;               // Направление сорторовки:  если меньше нуля, то b с начавла 
+
+    //-------------------- сортировка ------------------------------------
+    numbers.sort(function (a, b) {  
+        return b - a;               // Направление сортировки:  если меньше нуля, то b с начавла 
     });
     return numbers;
 }
-res = {};
 
 function Statistic(numbers) {
     // возвращает минимальное и максимальное число
     // среднее арифмитическое округлить до десятых
     // количество четных и нечетных чисел
     let stat = numbers.reduce(function (res, num) {
-        res.min = Math.min(...numbers);
-        res.max = Math.max(...numbers);
         res.sum += num;
-        num % 2 == 0 ? res.cht++ : res.ncht++;
+        num % 2 === 0 ? res.cht++ : res.ncht++;
         return res;
-    }, { average: 0, sum: 0, cht: 0, ncht: 0 })
-    stat.average = Number((stat.sum / numbers.length).toFixed(1)); //
+    }, { sum: 0, cht: 0, ncht: 0 })
+    stat.average = Number((stat.sum / numbers.length).toFixed(1));
     delete stat.sum;
+    stat.min = Math.min(...numbers);
+    stat.max = Math.max(...numbers);
     return stat
 }
 
@@ -53,9 +69,9 @@ function runSportloto() {
     numbers = getSportlotoNumbers(5, 1, 36);
 
     statistic = (Statistic(numbers));
-    try{
-        alert(formatStatistic(statistic)); 
-    } catch{
+    try {
+        alert(formatStatistic(statistic));
+    } catch {
         console.log(formatStatistic(statistic));
     }
 }
