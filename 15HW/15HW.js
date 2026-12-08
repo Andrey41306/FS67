@@ -50,6 +50,7 @@ function Statistic(numbers) {
         num % 2 === 0 ? res.cht++ : res.ncht++;
         return res;
     }, { sum: 0, cht: 0, ncht: 0 })
+    stat.numbers = numbers;
     stat.average = Number((stat.sum / numbers.length).toFixed(1));
     delete stat.sum;
     stat.min = Math.min(...numbers);
@@ -59,13 +60,13 @@ function Statistic(numbers) {
 
 function formatStatistic(statistic) {
     // название показателя и значение на новой строке
-    return (`Numbers: ${numbers} \nMinimum: ${statistic.min} \nMaximum: ${statistic.max} \nAverage: ${statistic.average} \nEven   : ${statistic.cht} \nOdd    : ${statistic.ncht}`)
+    return (`Numbers: ${statistic.numbers} \nMinimum: ${statistic.min} \nMaximum: ${statistic.max} \nAverage: ${statistic.average} \nEven   : ${statistic.cht} \nOdd    : ${statistic.ncht}`)
 }
 
 function runSportloto() {
 
     //numbers = [5,2,8,1,4]; //массив для проверки
-    numbers = getSportlotoNumbers(5, 1, 36);
+    const numbers = getSportlotoNumbers(5, 1, 36);
 
     statistic = (Statistic(numbers));
     try {
