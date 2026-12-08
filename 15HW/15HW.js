@@ -12,16 +12,16 @@ function getSportlotoNumbers(count, min, max) {
 
 
     // -------- проверка на существование розыгрша, спортлото так спортлото! ------
-    const rozygrysh = [[2, 10],[ 4, 20],[5, 37],[ 5, 36],[ 6, 45],[ 7, 49] ];
+    const rozygrysh = [[2, 10], [4, 20], [5, 36], [5, 50], [6, 45], [7, 49]];
     let flagCheck = 0;
     for (const k in rozygrysh) {
-        console.log(rozygrysh[k][0],rozygrysh[k][1])
+        console.log(rozygrysh[k][0], rozygrysh[k][1])
         if ((count === rozygrysh[k][0]) && (max === (rozygrysh[k][1]))) {
             flagCheck = 1;
             break;
         }
     }
-    if (!flagCheck)  throw ('Неверные параметры функции, такого розыгрыша не существует');
+    if (!flagCheck) throw ('Неверные параметры функции, такого розыгрыша не существует');
 
     //------------------- генерация шаров -------------------------------
     const numbers = []
@@ -36,7 +36,7 @@ function getSportlotoNumbers(count, min, max) {
     }
 
     //-------------------- сортировка ------------------------------------
-    numbers.sort(function (a, b) {  
+    numbers.sort(function (a, b) {
         return b - a;               // Направление сортировки:  если меньше нуля, то b с начавла 
     });
     return numbers;
