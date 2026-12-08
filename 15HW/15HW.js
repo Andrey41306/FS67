@@ -65,14 +65,17 @@ function formatStatistic(statistic) {
 
 function runSportloto() {
 
-    //numbers = [5,2,8,1,4]; //массив для проверки
+    //const numbers = [5,2,8,1,4]; //массив для проверки
     const numbers = getSportlotoNumbers(5, 1, 36);
 
-    statistic = (Statistic(numbers));
-    try {
-        alert(formatStatistic(statistic));
-    } catch {
-        console.log(formatStatistic(statistic));
+    const statistic = (Statistic(numbers));
+
+    const msg = formatStatistic(statistic);
+    if(typeof alert === "function"){
+        alert(msg);
+    }else{
+        console.log(msg);
     }
+    
 }
 
