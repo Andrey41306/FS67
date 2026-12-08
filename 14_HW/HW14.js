@@ -26,9 +26,9 @@ function findNumberIndex(values, target) { //возврат индекса эл�
 
 function findMax(numbers) { // возврат максимального значения
     const len = numbers.length;
-    if (!len) return 'null';
-    let maxValue = -Infinity;
-    for (let i = 0; i < len; i++) {
+    if (!len) return null;
+    let maxValue = numbers[0];
+    for (let i = 1; i < len; i++) {
         if (maxValue < numbers[i]) {
             maxValue = numbers[i];
         }
@@ -37,7 +37,13 @@ function findMax(numbers) { // возврат максимального зна�
 
 }
 
-function findMinPositiveIndex(numbers) { //возврат наименьшего положительного значения
+
+//   ********************************************
+//   *                 Ver 1                    *
+//   ********************************************
+
+
+function findMinPositiveIndex(numbers) { //возврат индекса наименьшего положительного значения
     const len = numbers.length;
     let minValue = Infinity;
     for (let i = 0; i < len; i++) {
@@ -46,6 +52,26 @@ function findMinPositiveIndex(numbers) { //возврат наименьшего
         }
     }
     if (minValue == Infinity) return -1;
-    return minValue;
+    return findNumberIndex(numbers,minValue);
 
 }
+
+
+//   ********************************************
+//   *                 Ver 2                    *
+//   ********************************************
+
+
+// function findMinPositiveIndex(numbers) { //возврат индекса наименьшего положительного значения
+//     const len = numbers.length;
+//     let minValue = Infinity, resIndex;
+//     for (let i = 0; i < len; i++) {
+//         if (minValue > numbers[i] && (numbers[i] > 0)) { // считаем что 0 не положительное число
+//             minValue = numbers[i];
+//             resIndex=i;
+//         }
+//     }
+//     if (minValue == Infinity) return -1;
+//     return resIndex;
+
+// }
