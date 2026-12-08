@@ -15,7 +15,6 @@ function getSportlotoNumbers(count, min, max) {
     const rozygrysh = [[2, 10], [4, 20], [5, 36], [5, 50], [6, 45], [7, 49]];
     let flagCheck = 0;
     for (const k in rozygrysh) {
-        console.log(rozygrysh[k][0], rozygrysh[k][1])
         if ((count === rozygrysh[k][0]) && (max === (rozygrysh[k][1]))) {
             flagCheck = 1;
             break;
