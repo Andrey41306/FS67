@@ -8,7 +8,6 @@ const tasks = ["email", "report", "backup"];
 // а методы возвращают ожидаемые значения.
 
 const copyTasksForCheck = [...tasks]; // содержит примитивы, допустима поверхностная копия
-
 const task1 = "двигать_бизнес";
 const task2 = "курить_бамбук";
 
