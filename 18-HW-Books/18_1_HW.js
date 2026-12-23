@@ -15,7 +15,7 @@
 // Методы класса Book должны работать с данными одной книги. Управление коллекциями книг будет
 // обязанностью класса Library.
 
-class Book {
+export class Book {
   #id; //приватное поле
   #title;
   #author;
@@ -103,12 +103,6 @@ class Book {
     return author.trim().toLowerCase() === this.author.trim().toLowerCase();
   }
 }
-
-Book.prototype.isValidPages = function (pages) {
-  return /^\d+$/.test(pages); // только цифры одна или более
-};
-
-//console.log(/^[0-9-]+$/.test('15+'));
 
 const b1 = new Book("12-3456", "BookName", "Автор", 1990, 120);
 const b2 = new Book("000-000-987", "Capital", "Karl Marx", 1867, 1234);
